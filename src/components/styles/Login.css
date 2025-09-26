@@ -1,0 +1,101 @@
+/* client/src/Login.css */
+
+.login-container {
+  max-width: 400px;
+  margin: 50px auto; /* Centra el contenedor y le da un margen superior */
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra suave para un efecto flotante */
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.login-container h2 {
+  text-align: center;
+  color: #007bff; /* Color azul primario */
+  margin-bottom: 30px;
+  font-size: 2em;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block; /* Cada etiqueta en su propia línea */
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #555;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-sizing: border-box; /* Asegura que el padding no aumente el ancho total */
+  font-size: 1em;
+  transition: border-color 0.3s ease; /* Transición suave al enfocar */
+}
+
+.form-group input:focus {
+  border-color: #007bff; /* Resalta el borde al enfocar */
+  outline: none; /* Elimina el contorno predeterminado del navegador */
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease; /* Transición suave al pasar el ratón */
+}
+
+button[type="submit"]:hover {
+  background-color: #0056b3; /* Tono más oscuro al pasar el ratón */
+}
+
+.message {
+  text-align: center;
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #f8d7da; /* Fondo rojo claro para mensajes de error */
+  color: #721c24; /* Texto rojo oscuro */
+  border: 1px solid #f5c6cb;
+}
+
+/* Estilo para mensajes de éxito (opcional, si el backend devuelve un mensaje de éxito) */
+.message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border-color: #c3e6cb;
+}
+
+/* Opcional: Estilos para el fondo de la página */
+body {
+  background-color: #f0f2f5; /* Un fondo gris claro para toda la página */
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* Asegura que ocupe toda la altura de la ventana */
+}
+
+/* Si tienes un App.css, puedes añadir estilos para el contenedor principal de React */
+.App-header {
+  background-color: #f0f2f5; /* Coincide con el body si es necesario */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+  width: 100%; /* Asegura que ocupe todo el ancho */
+}
