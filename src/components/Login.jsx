@@ -3,6 +3,9 @@
 import React, { useState } from 'react';
 import './styles/Login.css';
 import { useNavigate } from 'react-router-dom'
+// En Login.jsx - Opción alternativa
+import authService from '../services/auth';
+
 
 // Agrega 'onLoginSuccess' como una prop
 function Login({ onLoginSuccess }) {
@@ -14,24 +17,22 @@ function Login({ onLoginSuccess }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('http://localhost:5000/api/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ username, password }),
-      });
-
-      const data = await response.json();
+      // Usar el servicio de autenticación en lugar de fetch directo
+      const data = await authService.login(username, password);
       setMessage(data.message);
 
-      if (response.ok) {
-        localStorage.setItem('token', data.token);
+      if (data.token) {
+        // El servicio ya guarda el token automáticamente
+        if (onLoginSuccess) {
+          onLoginSuccess(); // Llamar la prop si existe
+        }
         navigate('/products'); // Redirige a la página de productos
       }
     } catch (error) {
       console.error('Error de conexión:', error);
-      setMessage('No se pudo conectar al servidor.');
+      setMessage(error.message || 'No se pudo conectar al servidor.');
+    } finally {
+      setLoading(false);
     }
   };
 

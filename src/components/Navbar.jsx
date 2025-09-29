@@ -1,10 +1,19 @@
 // client/src/components/Navbar.jsx
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import authService from '../services/auth';
 import './styles/Navbar.css';
 
 function Navbar() {
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    authService.logout();
+    navigate('/'); // Redirigir al login
+  };
+
+  const currentUser = authService.getCurrentUser();
 
   return (
     <nav className="navbar">
@@ -35,6 +44,7 @@ function Navbar() {
         </div>
         <span className="brand-text">Inventario IT</span>
       </div>
+      
       <div className="navbar-links">
         <Link 
           to="/products" 
@@ -54,6 +64,28 @@ function Navbar() {
           </svg>
           Reportes
         </Link>
+      </div>
+
+      {/* Sección de usuario y logout */}
+      <div className="navbar-user">
+        <div className="user-info">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 8C10.21 8 12 6.21 12 4C12 1.79 10.21 0 8 0C5.79 0 4 1.79 4 4C4 6.21 5.79 8 8 8ZM8 10C5.33 10 0 11.34 0 14V16H16V14C16 11.34 10.67 10 8 10Z"/>
+          </svg>
+          <span className="username">
+            {currentUser?.username || 'Usuario'}
+          </span>
+        </div>
+        <button 
+          onClick={handleLogout}
+          className="logout-btn"
+          title="Cerrar sesión"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+            <path d="M7 2C6.45 2 6 2.45 6 3C6 3.55 6.45 4 7 4H15V14H7C6.45 14 6 14.45 6 15C6 15.55 6.45 16 7 16H16C16.55 16 17 15.55 17 15V3C17 2.45 16.55 2 16 2H7ZM10.5 8L8.09 10.41C7.9 10.6 7.9 10.92 8.09 11.11C8.28 11.3 8.6 11.3 8.79 11.11L12.2 7.7C12.39 7.51 12.39 7.19 12.2 7L8.79 3.59C8.61 3.41 8.29 3.41 8.11 3.59C7.92 3.78 7.92 4.1 8.11 4.29L10.5 6.7H3C2.45 6.7 2 7.15 2 7.7C2 8.25 2.45 8.7 3 8.7H10.5Z"/>
+          </svg>
+          Salir
+        </button>
       </div>
     </nav>
   );
